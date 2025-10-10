@@ -1,0 +1,19 @@
+{
+  "name": "cucumber-bdd",
+  "version": "1.0.0",
+  "description": "Minimal Selenium + TypeScript + Cucumber setup",
+  "scripts": {
+    "test": "cucumber-js -r ts-node/register src/features/**/*.feature -r src/steps/**/*.ts",
+    "dev": "cucumber-js --require-module ts-node/register src/features/*.feature -r src/steps/*.ts --tags @dev"
+
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "^12.2.0",
+    "@types/node": "^24.7.0",
+    "@types/selenium-webdriver": "^4.35.1",
+    "chai": "^6.2.0",
+    "selenium-webdriver": "^4.36.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}
