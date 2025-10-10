@@ -56,6 +56,7 @@ AfterAll(async ()=>{
     console.log(passed ? "All scenario Passed": "Some scenario Failed");
     console.log("Test suit is finished");
     console.log('----------------------------------------');
+    console.log('----------------------------------------');
     
 })
 
