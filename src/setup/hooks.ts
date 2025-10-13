@@ -1,6 +1,5 @@
 import { BeforeAll, Before, After, AfterAll, setDefaultTimeout, Status } from "@cucumber/cucumber";
-import { log } from "console";
-import { features } from "process";
+
 import { Builder, WebDriver } from "selenium-webdriver";
 
 export let driver: WebDriver;
