@@ -3,8 +3,8 @@
   "version": "1.0.0",
   "description": "Minimal Selenium + TypeScript + Cucumber setup",
   "scripts": {
-    "test": "cucumber-js -r ts-node/register src/features/**/*.feature -r src/steps/**/*.ts",
-    "dev": "cucumber-js --require-module ts-node/register src/features/*.feature -r src/steps/*.ts --tags @dev"
+    "test": "cucumber-js ",
+    "dev": "cucumber-js --tags @dev"
 
   },
   "devDependencies": {
