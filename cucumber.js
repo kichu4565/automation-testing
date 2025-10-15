@@ -16,7 +16,7 @@ module.exports={
         //it tells cucumber where to find Feature file is located
         paths:[path.resolve(__dirname, 'src/features/**/*.feature')],
         format: ['progress'],
-        retry:2,
-        parallel:2
+        // retry:2,
+        // parallel:2
     }
 }

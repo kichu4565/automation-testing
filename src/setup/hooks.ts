@@ -1,6 +1,8 @@
 import { BeforeAll, Before, After, AfterAll, setDefaultTimeout, Status } from "@cucumber/cucumber";
 
 import { Builder, WebDriver } from "selenium-webdriver";
+import chrome from "selenium-webdriver/chrome";
+import { Capabilities } from "selenium-webdriver/lib/capabilities";
 
 export let driver: WebDriver;
 
@@ -13,11 +15,23 @@ BeforeAll(async()=>{
     console.log("//////Starting test suits........//////");   
 })
 
-Before(async()=>{
-    driver = await new Builder().forBrowser("chrome").build();
-    await driver.manage().window().maximize();
-    console.log("Browser is launched");
-})
+Before(async () => {
+  const options = new chrome.Options();
+  options.addArguments('--start-maximized');
+
+  // Enable performance logging to capture network requests
+  const caps = Capabilities.chrome();
+  caps.set('goog:loggingPrefs', { performance: 'ALL', browser: 'ALL' });
+
+  driver = await new Builder()
+    .forBrowser("chrome")
+    .setChromeOptions(options)
+    .withCapabilities(caps)
+    .build();
+
+  await driver.manage().window().maximize();
+  console.log("Browser is launched with performance logging enabled");
+});
 
 After(async(scenario)=>{
 

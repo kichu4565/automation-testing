@@ -4,7 +4,8 @@
   "description": "Minimal Selenium + TypeScript + Cucumber setup",
   "scripts": {
     "test": "cucumber-js ",
-    "dev": "cucumber-js --tags @dev"
+    "dev": "cucumber-js --tags @dev",
+    "feature": "cucumber-js --tags @feature"
   },
   "devDependencies": {
     "@cucumber/cucumber": "^12.2.0",
